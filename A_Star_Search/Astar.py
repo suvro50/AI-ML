@@ -6,7 +6,7 @@ def a_star(graph, start, goal, heuristic_function):
     # Priority Queue
     pq = []
 
-    distances = {node: float('inf') for node in graph}  #inf =Infinity
+    distances = {node: float('inf') for node in graph}  # Make All node distance =Infinity
     distances[start] = 0  # g(start) = 0
 
     f_costs = {node: float('inf') for node in graph}
