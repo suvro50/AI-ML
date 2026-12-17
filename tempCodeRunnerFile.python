@@ -1,0 +1,70 @@
+# %%
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# %%
+
+# make_blobs() → Generates sample datasets with predefined clusters for ML practice.
+from sklearn.datasets import make_blobs
+
+centroids = [
+    (-5, -5, 5),
+    (5, 5, -5),
+    (3.5, -2.5, 4),
+    (-2.5, 2.5, -4)
+]
+
+cluster_std = [1, 1, 1, 1]
+
+x, y = make_blobs(
+    n_samples=200,
+    cluster_std=cluster_std,
+    centers=centroids,
+    n_features=3,
+    random_state=1
+)
+
+df = pd.DataFrame(x)
+
+df.columns = ['Feature_1', 'Feature_2', 'Feature_3']
+
+df.head()
+
+
+# %%
+ # StandardScaler
+from sklearn.preprocessing import StandardScaler
+scaler=StandardScaler()
+x_train=scaler.fit_transform(x)
+
+x_train
+
+
+# %%
+# Check number of clusters
+from sklearn.cluster import KMeans
+wcss=[]
+for i in range(1,11):
+    km=KMeans(n_clusters=i)
+    km.fit_predict(x_train)
+    wcss.append(km.inertia_)
+
+plt.plot(range(1,11),wcss)
+
+
+# %%
+# so here k=3
+km=KMeans(n_clusters=4)
+y_means=km.fit_predict(x_train)
+y_means
+
+
+# %%
+# Show in 3D Graph
+import plotly.express as px
+
+fig=px.scatter_3d(x=x[:,0], y=x[:,1] , z=x[:,2],color=y_means.astype(str), title="3D K-Means Clustering")
+fig.show()
+
+
